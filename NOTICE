@@ -1,0 +1,36 @@
+opencode-pi-modulator
+=====================
+
+This project is a derivative work of pi-modulator by PathGuided:
+
+  Upstream: https://github.com/PathGuided/pi-modulator
+  Upstream commit: c139474313fccbd5024ffab783b8a97ec045488d (2026-12-21)
+  Upstream license: GPL-3.0-only
+
+The files under src/ (except plugin.js, adapter.js, config.js, opencode-bridge.js),
+profiles/, schema/ and the skill prose under skills/ are derived from the upstream
+project and remain licensed under GPL-3.0-only. See LICENSE.
+
+Modifications made for the OpenCode V2 port:
+
+- Added an OpenCode V2 server plugin (src/plugin.js, src/adapter.js) that maps
+  OpenCode session hooks, tool hooks, commands, skills and tools onto the
+  upstream modulating engine.
+- Added model matching for any DeepSeek provider/model route (default pattern
+  "deepseek") instead of the upstream exact provider/model selectors.
+- Updated src/habit-guards.mjs for OpenCode tool error messages and tool argument
+  names ("File not found", "Found N matches", oldString/newString).
+- Updated src/edit-ergonomics.mjs to read OpenCode's oldString as an edit anchor.
+- Updated src/partial-write.mjs to support the OpenCode edit field names and to
+  work under both plain Node and compiled Bun/Node host runtimes (fallback
+  delimiter checks when an external node syntax checker is unavailable; accept
+  TypeScript EOF diagnostics with trailing caret diagrams).
+- Bounded and cached non-git filesystem scans (habit-guards checkout inventory
+  TTL cache + walk deadline; hygiene-checkpoint lightweight tree digest
+  deadline/file cap returning null when over budget) so guards cannot stall the
+  OpenCode server event loop in large non-git directories.
+- Adapted the bundled skill prose for OpenCode tool and command names.
+- Vendored the upstream engine/loader/parser tests as test/upstream-*.test.mjs
+  (only the partial-write assertion was updated from `oldText` to `oldString`).
+
+All upstream modifications are released under the same GPL-3.0-only license.

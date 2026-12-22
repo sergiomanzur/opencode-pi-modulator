@@ -1,0 +1,41 @@
+{
+  "name": "opencode-pi-modulator",
+  "version": "0.1.0",
+  "description": "OpenCode V2 port of pi-modulator: declarative, model-specific modulation profiles (zero-byte-when-silent guards + spec/build/review task contracts) for DeepSeek models.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "exports": {
+    ".": "./src/plugin.js",
+    "./server": "./src/plugin.js",
+    "./adapter": "./src/adapter.js",
+    "./config": "./src/config.js"
+  },
+  "files": [
+    "src",
+    "profiles",
+    "schema",
+    "skills",
+    "README.md",
+    "DESIGN.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test test/config.test.mjs test/opencode-bridge.test.mjs test/adapter.test.mjs test/upstream-engine-ambient.test.mjs test/upstream-engine-build-review.test.mjs test/upstream-profile-loader.test.mjs test/upstream-spec-parser.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.17.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sergiomanzur/opencode-pi-modulator.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "pi-modulator",
+    "deepseek",
+    "coding-agent",
+    "model-modulation"
+  ]
+}
