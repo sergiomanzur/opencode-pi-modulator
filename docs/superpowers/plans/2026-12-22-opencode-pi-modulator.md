@@ -68,4 +68,5 @@
 ### Task 6: Docs, commit, publish
 
 - [x] Write README.md, DESIGN.md, this plan, update NOTICE.
-- [ ] `git init`, commit, create `github.com/sergiomanzur/opencode-pi-modulator` via `gh`, push `main`.
+- [x] `git init`, commit, create `github.com/sergiomanzur/opencode-pi-modulator` via `gh`, push `main` (branch tracks `origin/main`).
+- [x] Add `.gitattributes` (`* text=auto eol=lf`) so bundled profile SHA-256 hashes stay reproducible on Windows checkouts.
